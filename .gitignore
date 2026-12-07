@@ -1,12 +1,16 @@
 # Miscellaneous
 *.class
 *.lock
+!/pubspec.lock
 *.log
 *.pyc
 *.swp
 .buildlog/
 .history
 
+# IntelliJ IDEA and Android Studio
+.idea/
+*.iml
 
 
 # Flutter repo-specific
