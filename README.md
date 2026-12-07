@@ -26,7 +26,7 @@ cd pocketbase
 go run . serve
 ```
 
-On first launch, follow PocketBase's installer link to create a superuser. In the [PocketBase dashboard](http://127.0.0.1:8090/_/), create a development account in the `users` auth collection. For progress tracking, create a `modules` collection with a `user_id` relation to `users` and a JSON `content` field. Set its API rules so each user can only read and write their own progress. If you already have a PocketBase instance, set `pocketBaseUrl` in [lib/main.dart](lib/main.dart) to its URL.
+On first launch, follow PocketBase's installer link to create a superuser. In the [PocketBase dashboard](http://127.0.0.1:8090/_/), create a development account in the `users` auth collection. The Go migration runs on startup and sets up the private `module_progress` collection. If you already have a PocketBase instance, set `pocketBaseUrl` in [lib/main.dart](lib/main.dart) to its URL.
 
 Launch the app from a second terminal at the repository root, then sign in with the development account.
 

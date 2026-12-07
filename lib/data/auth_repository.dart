@@ -23,6 +23,7 @@ class PocketBaseAuthRepository implements AuthRepository {
   PocketBaseAuthRepository(String baseUrl) : _client = PocketBase(baseUrl);
 
   final PocketBase _client;
+  late final _moduleProgress = _client.collection('module_progress');
 
   @override
   bool get isAuthenticated => _client.authStore.isValid;
@@ -42,9 +43,9 @@ class PocketBaseAuthRepository implements AuthRepository {
   Future<List<Map<String, dynamic>>> loadModuleStates() async {
     final userId = _client.authStore.record?.id;
     if (userId == null) return [];
-    final records = await _client
-        .collection('modules')
-        .getFullList(filter: 'user_id = "$userId"');
+    final records = await _moduleProgress.getFullList(
+      filter: 'user_id = "$userId"',
+    );
     return records.map((record) => record.toJson()).toList();
   }
 
@@ -68,8 +69,8 @@ class PocketBaseAuthRepository implements AuthRepository {
       },
     };
     final record = recordId == null
-        ? await _client.collection('modules').create(body: body)
-        : await _client.collection('modules').update(recordId, body: body);
+        ? await _moduleProgress.create(body: body)
+        : await _moduleProgress.update(recordId, body: body);
     return record.toJson();
   }
 
