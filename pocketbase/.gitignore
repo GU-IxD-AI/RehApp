@@ -1,0 +1,6 @@
+# Local Go build output
+/pocketbase
+/pocketbase.exe
+
+# Local database and uploads
+/pb_data/

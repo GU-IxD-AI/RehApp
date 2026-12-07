@@ -9,7 +9,7 @@ import 'learning_path/home_view.dart';
 import 'models/app_content.dart';
 
 // Change this single value when the PocketBase environment changes.
-const pocketBaseUrl = 'http://127.0.0.1:8291';
+const pocketBaseUrl = 'http://127.0.0.1:8090';
 
 void main() {
   runApp(const SupportApp());
